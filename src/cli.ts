@@ -2,6 +2,7 @@ import chalk from "chalk";
 import { Command } from "commander";
 import { printBanner } from "./ui/banner.js";
 import { requireApiKey } from "./config/env.js";
+const { runQuery } = await import("./agent/run-query.js");
 
 
 export function createCli() {
@@ -42,6 +43,25 @@ export function createCli() {
 			console.log(chalk.green("✅ Node.js is >= 18"));
 			console.log(chalk.green("✅ Anthropic API key is set"));
 		});
+
+        // program.command("talk")
+        // .description("Send one shot prompt to the agent and get a response")
+        // .argument("<prompt>", "The prompt to send to the agent")
+        // .action(async (prompt: string) => {
+        //     requireApiKey(); // Ensure API key is set before proceeding
+        //     await runQuery(prompt);
+        // });
+
+            program
+        .command("talk")
+        .description("Send one shot prompt to the agent")
+        .argument("<prompt>", "The prompt to send to the agent")
+        .option("-v, --verbose", "Show verbose output")
+        .action(async (prompt:string , opts: {verbose?: boolean})=>{
+            requireApiKey();
+            await runQuery(prompt, { verbose: opts.verbose });
+        })
+
 
     program.action(()=>{
       program.help();
